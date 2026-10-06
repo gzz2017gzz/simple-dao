@@ -5,14 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.gitee.simpledao</groupId>
     <artifactId>simple-dao</artifactId>
-    <version>1.2.1</version>
+    <version>1.2.2</version>
     <properties>
         <skipTests>true</skipTests>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.javadoc.encoding>UTF-8</maven.javadoc.encoding>
         <maven.javadoc.charSet>UTF-8</maven.javadoc.charSet>
-        <spring-boot.version>3.3.11</spring-boot.version>
+        <spring-boot.version>4.1.0</spring-boot.version>
     </properties>
     <dependencyManagement>
         <dependencies>

@@ -17,7 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.SingleColumnRowMapper;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.jdbc.core.namedparam.SqlParameterSource;
+import org.springframework.jdbc.core.namedparam.SqlParameterSourceUtils;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 
@@ -39,7 +39,7 @@ public abstract class BaseSql {
 	protected JdbcTemplate jdbc;// 注入jdbc模板(占位符)
 	@Autowired
 	protected NamedParameterJdbcTemplate namedJdbc;// 注入jdbc模板(命名参数)
- 
+
 	@Autowired
 	private DbDialect dialect;
 
@@ -47,7 +47,7 @@ public abstract class BaseSql {
 	 * @param sql   自定义SQL语句
 	 * @param cond  查询条件
 	 * @param clazz 返回行实体类Class
-	 * @方法说明 分页查询
+	 * @方法说明 分页查询 支持标量子查询、派生子查询、不支持 UNION
 	 */
 	protected <T, C extends BaseCondition> Page<T> page(String sql, final C cond, final Class<T> clazz) {
 		return page(showSql, sql, cond, clazz);
@@ -56,7 +56,7 @@ public abstract class BaseSql {
 	protected <T, C extends BaseCondition> Page<T> page(boolean logSql, String sql, final C cond, final Class<T> clazz) {
 		sql = wash(sql);
 		String countSql = Sql.countSql(sql);
-		Integer count = field(logSql, countSql, Integer.class, cond);
+		Integer count = count(logSql, countSql, cond);
 		int offset = (cond.getPage() - INT_1) * cond.getSize();
 		int limit = cond.getSize();
 		String pageSql = dialect.buildPageSql(sql + cond.where() + cond.orders(), offset, limit);
@@ -68,7 +68,7 @@ public abstract class BaseSql {
 	 * @param sql   自定义SQL语句
 	 * @param cond  查询条件
 	 * @param clazz 返回行实体类Class
-	 * @方法说明 嵌套分页查询(兼容性好效率低)
+	 * @方法说明 嵌套分页查询(全支持，兼容性好效率低)
 	 */
 	protected <T, C extends BaseCondition> Page<T> page0(String sql, final C cond, final Class<T> clazz) {
 		return page0(showSql, sql, cond, clazz);
@@ -77,8 +77,7 @@ public abstract class BaseSql {
 	protected <T, C extends BaseCondition> Page<T> page0(boolean logSql, String sql, final C cond, final Class<T> clazz) {
 		sql = wash(sql);
 		String countSql = "SELECT COUNT(1) FROM (" + sql + cond.where() + ") t";
-		Integer count = field(logSql, countSql, Integer.class, cond.array());
-		
+		Integer count = count(logSql, countSql, cond.array());
 		int offset = (cond.getPage() - INT_1) * cond.getSize();
 		int limit = cond.getSize();
 		String pageSql = dialect.buildPageSql(sql + cond.where() + cond.orders(), offset, limit);
@@ -99,7 +98,7 @@ public abstract class BaseSql {
 		if (logSql) {
 			log.info(Sql.fill(sql, list, fieldMap()));
 		}
-		return namedJdbc.batchUpdate(sql, list.stream().map(BeanPropertySqlParameterSource::new).toArray(SqlParameterSource[]::new));
+		return namedJdbc.batchUpdate(sql, SqlParameterSourceUtils.createBatch(list));
 	}
 
 	abstract Map<String, Field> fieldMap();

@@ -41,9 +41,10 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Scope;
 import org.springframework.core.GenericTypeResolver;
 
+import com.simple.common.base.dialect.DbDialect;
+import com.simple.common.base.dialect.MySqlDialect;
 import com.simple.common.base.key.SnowflakeId;
 import com.simple.common.base.utils.FieldUtil;
 import com.simple.common.base.utils.ReflectUtil;
@@ -57,7 +58,6 @@ import lombok.SneakyThrows;
  * @summary 【DAO基类】单表操作:允许在Service中直接使用的方法
  * @date 2024-05-10 21:45:31
  **/
-@Scope("prototype")
 public class BaseDao<T> extends BaseSql {
     private final Class<T> clazz; // 实体类类型
     private final List<Field> fields;// 实体类对应的字段列表
@@ -65,7 +65,6 @@ public class BaseDao<T> extends BaseSql {
     private final String table;// 实体类对应的表名
     private final String idName;// 表主键名
     private final String idType;// 表主键类型
-    protected Boolean checkRef = false;// [检查表的引用关系]的开关
     @Value("${simple-dao.show-sql:true}")
     private boolean showSql;// 默认是否显带参SQL
     @Value("${simple-dao.logic-delete.field:dr}")
@@ -183,7 +182,12 @@ public class BaseDao<T> extends BaseSql {
         return replace(showSql, t);
     }
 
+	@Autowired
+	private DbDialect dialect;
     public T replace(boolean show, final T t) {
+    	if (!(dialect instanceof MySqlDialect)) {
+    	    throw new IllegalStateException("replace only supported in MySQL");
+    	}
         if (SNOW.equals(idType) || UUID.equals(idType)) {
             if (!FieldUtil.idIsNull(fieldMap, t, idName)) {
                 FieldUtil.Update update = byObject(fields, t, currentUserId());
@@ -325,6 +329,9 @@ public class BaseDao<T> extends BaseSql {
     }
 
     public List<T> replaceBatch(boolean show, final List<T> list) {
+    	if (!(dialect instanceof MySqlDialect)) {
+    	    throw new IllegalStateException("replaceBatch only supported in MySQL");
+    	}
         return saveBatch(show, list, REPLACE_INTO);
     }
 

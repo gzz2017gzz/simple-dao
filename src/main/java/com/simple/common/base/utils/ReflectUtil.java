@@ -1,6 +1,5 @@
 package com.simple.common.base.utils;
 
-import static com.simple.common.base.key.Const.INT_0;
 import static  com.simple.common.base.utils.StringUtil.toLowerCamel;
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -61,7 +60,7 @@ public final class ReflectUtil {
      * @return 表名称
      */
     public static String tableName(final Class<?> clazz) {
-        return clazz.getDeclaredAnnotationsByType(Table.class)[INT_0].value();
+        return clazz.getAnnotation(Table.class).value();
     }
 
     /**
@@ -92,6 +91,6 @@ public final class ReflectUtil {
      */
 
     public static boolean hasDr(final List<Field> fields,String fieldName) {
-        return fields.stream().anyMatch(i -> i.getName().contains(toLowerCamel(fieldName)));
+        return fields.stream().anyMatch(i -> i.getName().equals(toLowerCamel(fieldName)));
     }
 }

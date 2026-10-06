@@ -12,8 +12,8 @@ public interface UserIdProvider {
 	default Long userId() {
 		// 仅在应用启动后第一次调用时打一次警告
 		if (warned.compareAndSet(false, true)) {
-			log.warn("【SimpleDAO警告】当前使用默认UserIdProvider，所有操作的createBy/updateBy将为1000L。生产环境请自定义UserIdProvider实现");
+			log.warn("【SimpleDAO警告】当前使用默认UserIdProvider，所有操作的createBy/updateBy将为-1L。生产环境请自定义UserIdProvider实现");
 		}
-		return 1000L;
+		return -1L;
 	}
 }

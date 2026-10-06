@@ -1,25 +1,20 @@
 package com.simple.common.base.utils;
 
-import org.springframework.util.Assert;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * SQL安全检查工具类（零误伤版） 先剥离所有字符串字面量，再检查纯SQL语法部分 完全兼容所有合法SQL，包括包含关键字的字符串查询
  */
 public final class SqlSecurityChecker {
-	private SqlSecurityChecker() {
-	}
+	private SqlSecurityChecker() {}
 
 	/**
-	 * 危险关键字和符号集合 仅包含：永远不会出现在合法WHERE条件片段中的内容
+	 * 匹配独立危险关键字，前后不能是字母/数字/下划线，忽略大小写
 	 */
-	private static final Set<String> DANGEROUS_TOKENS = Set.of(
-			// 危险操作关键字
-			"grant", "revoke", "exec", "execute", "call", "insert", "delete", "update", "drop", "truncate", "alter", "create", "rename", "replace",
-			// 注入必备语法
-			"union", "union all", "intersect", "except", ";", "--", "#", "/*", "*/", "@@", "@", "`", "\"",
-			// 系统元数据访问
-			"information_schema", "sys", "mysql", "pg_catalog", "master", "slave", "database", "schema");
+	private static final Set<String> DANGER_TOKENS = Set.of("grant", "revoke", "exec", "execute", "call", "insert", "delete", "update", "drop", "truncate", "alter", "create", "replace");
+	private static final Pattern DANGER_PATTERN = Pattern.compile("(?<!\\w)(" + String.join("|", DANGER_TOKENS) + ")(?!\\w)", Pattern.CASE_INSENSITIVE);
 
 	/**
 	 * 检查SQL片段是否安全
@@ -28,18 +23,18 @@ public final class SqlSecurityChecker {
 		if (sqlFragment == null || sqlFragment.isBlank()) {
 			return;
 		}
-
-		// 第一步：剥离所有单引号包裹的字符串字面量
+		// 第一步：剥离所有单引号字符串（原有逻辑保留不动）
 		String pureSql = removeStringLiterals(sqlFragment);
-		// 第二步：转小写后检查危险关键字
-		String lowerSql = pureSql.toLowerCase();
-		for (String token : DANGEROUS_TOKENS) {
-			Assert.isTrue(!lowerSql.contains(token), String.format("SQL片段包含禁止内容: [%s]，动态值必须使用参数化查询", token));
+		// 第二步：正则匹配独立危险关键字
+		Matcher matcher = DANGER_PATTERN.matcher(pureSql);
+		if (matcher.find()) {
+			String hitWord = matcher.group();
+			throw new IllegalArgumentException(String.format("动态SQL片段禁止包含DDL/DML操作关键字 [%s]，修改操作请使用参数化实体更新接口，禁止拼接原生修改语句", hitWord));
 		}
 	}
 
 	/**
-	 * 剥离SQL中的所有字符串字面量（处理转义单引号）  
+	 * 剥离SQL中的所有字符串字面量（处理转义单引号）
 	 */
 	private static String removeStringLiterals(String sql) {
 		StringBuilder sb = new StringBuilder(sql.length());
@@ -62,7 +57,7 @@ public final class SqlSecurityChecker {
 		}
 		return sb.toString();
 	}
-	
+
 	public static void main(String[] args) {
 		check("AND a.name like 'UPDATE%' AND b.code = 'DELETE'");
 	}

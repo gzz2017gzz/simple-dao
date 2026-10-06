@@ -32,6 +32,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 import com.simple.common.base.BaseCondition;
 
@@ -262,12 +263,15 @@ public final class Sql {
         };
     }
 
-    /**
-     * 去除SQL中多余字符
-     */
-    public static String wash(String sql) {
-        return sql.replaceAll("\n", " ").replaceAll("\\s+", " ").replaceAll(",\\s+|\\s+,", ",");
-    }
+    private static final Pattern SPACES = Pattern.compile("\\s+");
+	private static final Pattern COMMA_SPACES = Pattern.compile("\\s*,\\s*");
+
+	/**
+	 * 去除SQL中多余字符
+	 */
+	public static String wash(String sql) {
+		return COMMA_SPACES.matcher(SPACES.matcher(sql).replaceAll(" ")).replaceAll(",");
+	}
 
 
     /**
@@ -281,7 +285,7 @@ public final class Sql {
                 case '(' -> bracketCount++;
                 case ')' -> bracketCount = Math.max(0, bracketCount - 1);
                 default -> {
-                    if (bracketCount == 0 && (c == 'f' || c == 'F') && (sql.regionMatches(true, i, "FROM ", 0, 5) || sql.regionMatches(true, i, "FROM(", 0, 5))) {
+                    if (bracketCount == 0 && (c == ' ') && (sql.regionMatches(true, i, " FROM ", 0, 6) || sql.regionMatches(true, i, " FROM(", 0, 6))) {
                         return "SELECT COUNT(1) " + sql.substring(i);
                     }
                 }

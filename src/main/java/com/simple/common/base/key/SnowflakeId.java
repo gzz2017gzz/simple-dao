@@ -7,8 +7,8 @@ package com.simple.common.base.key;
  * @date 2024-05-10 21:45:31
  **/
 public class SnowflakeId {
-    private final static long START_TIME = 898608000000L;
-    //15661422735631L
+	// 基准时间：2026-08-01 00:00:00（东八区），硬编码锁定，永久不变
+	private final static long START_TIME = 1785513600000L;
     private final static byte MAX_WORKER_ID = 31;
     private final static byte MAX_DATA_CENTER_ID = 31;
     private final static long WORKER_ID_MOVE_BITS = 12;
@@ -79,5 +79,9 @@ public class SnowflakeId {
         for (int i = 0; i < 9; i ++) {
             System.out.println(nextId());
         }
+        
+//        long START_STAMP = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+//        System.out.println("仅在代码仓库首次提交时修改一次START_STAMP值：" + START_STAMP);
+//        System.out.println("后续永不再改！！");
     }
 }
