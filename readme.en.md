@@ -14,7 +14,7 @@
 
 ## 🚀 Quick Start
 
-> 👉 Try it now: [Spring JDBC Ultra Complete Examples](https://gitee.com/gao_zhenzhong/simple-dao-demo/blob/master/readme-en.md)
+> 👉 Try it now: [Spring JDBC Ultra Complete Examples](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme.en.md)
 
 > 👉 API Cheatsheet: [Spring JDBC Ultra API](api-en.md)
 
@@ -397,7 +397,7 @@ A: Implementations exist for 8 major backend languages: Python, PHP, Go, C++, No
 
 ## 📚 Further Reading
 
-- [📄 Spring JDBC Ultra Quick Start (run complete examples)](https://gitee.com/gao_zhenzhong/simple-dao-demo/blob/master/readme-en.md)
+- [📄 Spring JDBC Ultra Quick Start (run complete examples)](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme.en.md)
 
 ---
 

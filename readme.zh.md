@@ -14,7 +14,7 @@
 
 ## 🚀 快速开始
 
-> 👉 立即实操：[Spring JDBC Ultra 快速开始](https://gitee.com/gao_zhenzhong/simple-dao-demo)
+> 👉 立即实操：[Spring JDBC Ultra 快速开始](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme.cn.md)
 > 👉 API速查：[Spring JDBC Ultra API](api.md)
 
 ---
@@ -397,7 +397,7 @@ A: 已复刻到 Python、PHP、Go、C++、Node.js、Rust、C# 等 8 种主流后
 
 ## 📚 深度阅读
 
-- [📄 Spring JDBC Ultra 快速开始](https://gitee.com/gao_zhenzhong/simple-dao-demo)
+- [📄 Spring JDBC Ultra 快速开始](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme.cn.md)
 
 
 ---
