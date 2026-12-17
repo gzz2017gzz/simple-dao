@@ -15,7 +15,7 @@
 ## 🚀 快速开始
 
 > 👉 立即实操：[Spring JDBC Ultra 快速开始](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme.cn.md)
-> 👉 API速查：[Spring JDBC Ultra API](api.md)
+> 👉 API速查：[Spring JDBC Ultra API](api.cn.md)
 
 ---
 
