@@ -4,7 +4,7 @@ package com.simple.common.base.key;
 /**
  * @author 高振中
  * @summary 【雪花算法】主键生成
- * @date 2024-05-10 21:45:31
+ * @date 2026-10-30 08:32:52
  **/
 public class SnowflakeId {
 	// 基准时间：2026-08-01 00:00:00（东八区），硬编码锁定，永久不变

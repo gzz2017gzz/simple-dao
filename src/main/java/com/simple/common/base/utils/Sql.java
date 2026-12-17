@@ -39,7 +39,7 @@ import com.simple.common.base.BaseCondition;
 /**
  * @author 高振中
  * @summary 【SQL处理工具】
- * @date 2024-05-10 21:45:31
+ * @date 2026-10-30 08:32:52
  **/
 public final class Sql {
 

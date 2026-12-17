@@ -1,7 +1,9 @@
 package com.simple.common.base;
 
+import static com.simple.common.base.BaseCondition.mergeParams;
 import static com.simple.common.base.key.Const.INT_1;
 import static com.simple.common.base.utils.Sql.wash;
+import static com.simple.common.base.utils.StringUtil.toLowerCamel;
 import static org.springframework.util.Assert.isTrue;
 
 import java.lang.reflect.Field;
@@ -20,23 +22,25 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSourceUtils;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.util.Assert;
 
+import com.simple.common.base.dialect.DbDialect;
 import com.simple.common.base.utils.ReflectUtil;
 import com.simple.common.base.utils.Sql;
-import com.simple.common.base.dialect.DbDialect;
+
 import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author 高振中
  * @summary 【SQL执行器-->JDBC基类】用于自定义SQL语:像联表操作,自定义的INSERT/UPDATE,只能在DAO中使用的方法
- * @date 2024-05-10 21:45:31
+ * @date 2026-10-30 08:32:52
  **/
 @Slf4j
-public abstract class BaseSql {
+public class BaseSql {
 	@Value("${simple-dao.show-sql:true}") // 默认是否显带参SQL
 	private boolean showSql;
 	@Autowired
-	protected JdbcTemplate jdbc;// 注入jdbc模板(占位符)
+	protected JdbcTemplate jdbc;// 注入jdbc模板(问号占位符)
 	@Autowired
 	protected NamedParameterJdbcTemplate namedJdbc;// 注入jdbc模板(命名参数)
 
@@ -101,7 +105,9 @@ public abstract class BaseSql {
 		return namedJdbc.batchUpdate(sql, SqlParameterSourceUtils.createBatch(list));
 	}
 
-	abstract Map<String, Field> fieldMap();
+	protected Map<String, Field> fieldMap() {
+		return Map.of();
+	};
 
 	/**
 	 * @param sql  自定义SQL语句
@@ -187,7 +193,7 @@ public abstract class BaseSql {
 		KeyHolder keyHolder = new GeneratedKeyHolder();
 		namedJdbc.update(sql, new BeanPropertySqlParameterSource(t), keyHolder, new String[] { idName });
 		Long key = Objects.requireNonNull(keyHolder.getKey()).longValue();
-		ReflectUtil.setValue(fieldMap(), t, idName, key);
+		ReflectUtil.setValue(fieldMap(), t, toLowerCamel(idName), key);
 		return t;
 	}
 
@@ -228,10 +234,10 @@ public abstract class BaseSql {
 	 * @param sql   自定义SQL语句
 	 * @param cond  查询条件
 	 * @param clazz 返回列数据类型(Integer,Long,String...)
-	 * @方法说明 查询单列多行数据
+	 * @方法说明 查询多行单列数据
 	 */
 	protected <T, C extends BaseCondition> List<T> columns(String sql, final C cond, final Class<T> clazz) {
-		return columns(showSql, sql, clazz, cond.array());
+		return columns(showSql, sql, cond, clazz);
 	}
 
 	protected <T, C extends BaseCondition> List<T> columns(boolean logSql, String sql, final C cond, final Class<T> clazz) {
@@ -243,13 +249,14 @@ public abstract class BaseSql {
 	 * @param sql   自定义SQL语句
 	 * @param clazz 返回列数据类型(Integer,Long,String...)
 	 * @param obj   可变参数
-	 * @方法说明 查询单列多行数据
+	 * @方法说明 查询多行单列数据
 	 */
 	protected <T> List<T> columns(final String sql, final Class<T> clazz, final Object... obj) {
 		return columns(showSql, sql, clazz, obj);
 	}
 
-	protected <T> List<T> columns(boolean logSql, final String sql, final Class<T> clazz, final Object... obj) {
+	protected <T> List<T> columns(boolean logSql, String sql, final Class<T> clazz, final Object... obj) {
+		sql = wash(sql);
 		if (logSql) {
 			log.info(Sql.fill(sql, obj));
 		}
@@ -282,6 +289,7 @@ public abstract class BaseSql {
 	}
 
 	protected <T> T row(boolean logSql, String sql, final Class<T> clazz, final Object... obj) {
+		sql = wash(sql);
 		if (logSql) {
 			log.info(Sql.fill(sql, obj));
 		}
@@ -320,4 +328,61 @@ public abstract class BaseSql {
 		return jdbc.queryForObject(sql, clazz, obj);
 	}
 
+	/**
+	 * @param sql   自定义SQL语句，支持 ## 插槽嵌入条件片段
+	 * @param conds 查询条件，与 ## 一一对应，支持多个
+	 * @方法说明 查询数据列表(##插槽版：条件片段插位，支持N个条件)
+	 */
+	protected <T> List<T> list(String sql, Class<T> clazz, BaseCondition... conds) {
+		return list(assemble(sql, conds), clazz, mergeParams(conds));
+	}
+
+	protected <T> List<T> list(boolean logSql, String sql, Class<T> clazz, BaseCondition... conds) {
+		return list(logSql, assemble(sql, conds), clazz, mergeParams(conds));
+	}
+
+	/**
+	 * @param sql   自定义SQL语句，支持 ## 插槽嵌入条件片段
+	 * @param conds 查询条件，与 ## 一一对应，支持多个
+	 * @方法说明 查询记录个数(##插槽版：条件片段插位，支持N个条件)
+	 */
+	protected Integer count0(final String sql, final BaseCondition... conds) {
+		return count0(showSql, sql, conds);
+	}
+
+	protected Integer count0(boolean logSql, final String sql, final BaseCondition... conds) {
+		return field(logSql, assemble(sql, conds), Integer.class, mergeParams(conds));
+	}
+
+	/**
+	 * @param sql   自定义SQL语句，支持 ## 插槽嵌入条件片段
+	 * @param conds 查询条件，与 ## 一一对应，支持多个
+	 * @方法说明 单行多列(## 插槽版 ： 条件片段插位 ， 支持N个条件)
+	 */
+	protected <T> List<T> columns0(final String sql, Class<T> clazz, final BaseCondition... conds) {
+		return columns0(showSql, sql, clazz, conds);
+	}
+
+	protected <T> List<T> columns0(boolean logSql, final String sql, Class<T> clazz, final BaseCondition... conds) {
+		return columns(logSql, assemble(sql, conds), clazz, mergeParams(conds));
+	}
+
+	private static final String COND = "##";
+
+	/** 将 SQL 中的 ## 占位逐个替换为条件片段，并合并参数 */
+	private String assemble(String sql, BaseCondition... conds) {
+	    int count = 0;
+	    for (int i = sql.indexOf(COND); i >= 0; i = sql.indexOf(COND, i + COND.length())) {
+	        count++;
+	    }
+	    Assert.isTrue(count == conds.length, String.format("条件占位##数量不匹配：SQL中检测到%d处##，传入%d个BaseCondition", count, conds.length));
+	    StringBuilder sb = new StringBuilder(sql.length());
+	    int from = 0;
+	    for (BaseCondition cond : conds) {
+	        int i = sql.indexOf(COND, from);
+	        sb.append(sql, from, i).append(cond.where());
+	        from = i + COND.length();
+	    }
+	    return sb.append(sql, from, sql.length()).toString();
+	}
 }

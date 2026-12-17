@@ -1,6 +1,11 @@
 package com.simple.common.base.utils;
 
-import static com.simple.common.base.key.Const.*;
+import static com.simple.common.base.key.Const.FORMAT_ALL;
+import static com.simple.common.base.key.Const.FORMAT_ALL_SHORT;
+import static com.simple.common.base.key.Const.FORMAT_HMS;
+import static com.simple.common.base.key.Const.FORMAT_SHORT_YMD;
+import static com.simple.common.base.key.Const.FORMAT_YEAR;
+import static com.simple.common.base.key.Const.FORMAT_YMD;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -9,7 +14,7 @@ import java.time.LocalTime;
 /**
  * @author 高振中
  * @summary 【日期时间】工具
- * @date 2024-05-10 21:45:31
+ * @date 2026-10-30 08:32:52
  **/
 public final class DateUtil {
     private DateUtil() {

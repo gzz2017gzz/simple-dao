@@ -6,16 +6,13 @@ import java.sql.SQLException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.simple.common.base.UserIdProvider;
-
 /**
  * @author 高振中
  * @summary 【数据库方言】—— 只封装分页语法差异
- * @date 2026-04-23
- */
-
+ * @date 2026-10-30 08:32:52
+ **/
 public interface DbDialect {
-	Logger log = LoggerFactory.getLogger(UserIdProvider.class);
+	Logger log = LoggerFactory.getLogger(DbDialect.class);
 
 	/** 分页 SQL */
 	String buildPageSql(String sql, int offset, int limit);
@@ -46,7 +43,7 @@ public interface DbDialect {
 			}
 
 		}
-		return null;
+		return new MySqlDialect();
 	}
 
 	private static DbDialect fromName(String name) {

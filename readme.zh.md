@@ -1,12 +1,12 @@
 
-# SimpleDAO - 企业级数据访问的革命
+# Spring JDBC Ultra - 企业级数据访问的革命
 
 > **SQL-First · 白盒透明 · 非ORM框架**  
 > **能力上限 = SQL 表达的上限 = Spring 生态的上限**
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Java](https://img.shields.io/badge/java-21%2B-orange)](https://www.oracle.com/java/)
-[![Production Ready](https://img.shields.io/badge/production-ready-green)](https://github.com/simpledao/simpledao)
+[![Production Ready](https://img.shields.io/badge/production-ready-green)](https://gitee.com/gao_zhenzhong/simple-dao-demo)
 [![Performance](https://img.shields.io/badge/performance-%3D%20Spring%20JDBC-brightgreen)]()
 [![Multi Language](https://img.shields.io/badge/languages-8%2B-blue)]()
 
@@ -14,8 +14,8 @@
 
 ## 🚀 快速开始
 
-> 👉 立即实操：[SimpleDAO 完整案例](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme%20-%20cn.md)
-> 👉 API速查：[SimpleDAO API](api.md)
+> 👉 立即实操：[Spring JDBC Ultra 快速开始](https://gitee.com/gao_zhenzhong/simple-dao-demo)
+> 👉 API速查：[Spring JDBC Ultra API](api.md)
 
 ---
 
@@ -39,7 +39,7 @@
 
 **数据库只认 SQL。** 50 年来，SQL 是关系型数据库唯一且通用的查询语言。任何试图“封装”、“替代”、“生成” SQL 的框架，最终都会变成开发者的额外负担。
 
-SimpleDAO 不制造新的 SQL 方言，不封装 SQL 关键字，不扭曲 SQL 语义，不制造新的错误体系。你手写的 SQL，就是最终在数据库中执行的 SQL——框架不做任何改写、拦截、黑盒处理。
+Spring JDBC Ultra 不制造新的 SQL 方言，不封装 SQL 关键字，不扭曲 SQL 语义，不制造新的错误体系。你手写的 SQL，就是最终在数据库中执行的 SQL——框架不做任何改写、拦截、黑盒处理。
 
 ```java
 // 单表操作：继承 BaseDao，零代码
@@ -69,15 +69,15 @@ public Page<UserVO> pageJoin(UserCond cond) {
 
 ### 1. SQL 能力无上限
 
-SimpleDAO 对复杂场景的支持**没有上限**——它的上限就是 **SQL 表达的上限**。
+Spring JDBC Ultra 对复杂场景的支持**没有上限**——它的上限就是 **SQL 表达的上限**。
 
-- 单表 CRUD、多表联查、嵌套子查询、聚合报表、窗口函数、递归 CTE、存储过程调用……**只要数据库 SQL 能写，SimpleDAO 就能直接执行**。
+- 单表 CRUD、多表联查、嵌套子查询、聚合报表、窗口函数、递归 CTE、存储过程调用……**只要数据库 SQL 能写，Spring JDBC Ultra 就能直接执行**。
 - 不预设“框架支持哪些 SQL 特性”——因为框架根本不解析 SQL。你写什么，数据库就执行什么。
 - 不存在“框架能力盲区”，不存在“部分场景兜底”的妥协设计。
 
 ### 2. Spring 生态扩展无上限
 
-SimpleDAO 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原生功能延伸与增强**。
+Spring JDBC Ultra 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原生功能延伸与增强**。
 
 - **事务**：直接用 `@Transactional`，100% 兼容 Spring 事务管理。
 - **多数据源**：Spring 多数据源直接使用，无需任何适配。
@@ -86,7 +86,7 @@ SimpleDAO 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原
 - **AOP**：数据权限、多租户、日志等，用 Spring AOP 无侵入扩展。
 - **监控**：Spring Boot Actuator 监控数据源健康、SQL 执行情况。
 
-**结论：SimpleDAO 的能力上限 = Spring 生态的上限，没有任何人为设置的边界。**
+**结论：Spring JDBC Ultra 的能力上限 = Spring 生态的上限，没有任何人为设置的边界。**
 
 ### 3. 性能对齐 Spring JDBC
 
@@ -95,7 +95,7 @@ SimpleDAO 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原
 - **条件拼接开销可忽略**：字符串拼接 + List.add 的成本，相比数据库网络 I/O 和磁盘 I/O 完全可以忽略。且条件拼接是业务刚需——任何框架都绕不开。
 - **最终执行层就是 `JdbcTemplate`**：无中间拦截器、无动态代理、无缓存污染。
 
-**SimpleDAO 的性能 ≈ Spring JDBC 的性能。任何质疑在技术上都不成立。**
+**Spring JDBC Ultra 的性能 ≈ Spring JDBC 的性能。任何质疑在技术上都不成立。**
 
 ---
 
@@ -103,7 +103,7 @@ SimpleDAO 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原
 
 ### 📌简单场景（CRUD、分页、条件）
 
-| 维度 | JPA/Hibernate | MyBatis生态 | SimpleDAO |
+| 维度 | JPA/Hibernate | MyBatis生态 | Spring JDBC Ultra |
 |------|:---:|:---:|:---:|
 | 单表CRUD | 需配Entity + Repository | 需写SQL或引入MP | **继承空类，零代码** |
 | 配置量 | 中（注解+接口） | 高（XML+接口+实体） | **零（两个注解）** |
@@ -118,7 +118,7 @@ SimpleDAO 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原
 
 ### 📌复杂场景（联表、报表、SQL能力）
 
-| 维度 | JPA/Hibernate | MyBatis生态 | SimpleDAO |
+| 维度 | JPA/Hibernate | MyBatis生态 | Spring JDBC Ultra |
 |------|:---:|:---:|:---:|
 | 代码量 | 中 | 高 | **1/4 ~ 1/3** |
 | SQL能力 | 约1/3能力 | 全能力，标签繁琐 | **全能力，无限制** |
@@ -136,7 +136,7 @@ SimpleDAO 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原
 
 ### 📌综合能力（执行、扩展、风险、生态）
 
-| 维度 | JPA/Hibernate | MyBatis生态 | SimpleDAO |
+| 维度 | JPA/Hibernate | MyBatis生态 | Spring JDBC Ultra |
 |------|:---:|:---:|:---:|
 | 学习成本 | 极高 | 高 | **极低（会SQL就会用）** |
 | 性能 | 约95% | 95-97% | **99%，天花板** |
@@ -150,11 +150,11 @@ SimpleDAO 不是对 Spring JDBC 的第三方封装，而是 **Spring JDBC 的原
 
 ---
 
-**📌SimpleDAO vs JPA：把SQL能力天花板拆了**
+**📌Spring JDBC Ultra vs JPA：把SQL能力天花板拆了**
 
-**📌SimpleDAO vs MyBatis：把XML枷锁卸了**
+**📌Spring JDBC Ultra vs MyBatis：把XML枷锁卸了**
 
-**📌SimpleDAO vs Spring JDBC：把手工拼条件苦力自动化了**
+**📌Spring JDBC Ultra vs Spring JDBC：把手工拼条件苦力自动化了**
 
 **📌补齐了三大主力的全部短板**
 
@@ -279,7 +279,7 @@ private Long id;  // 雪花算法，支持反向解析时间戳
 ```
 
 #### 15. 架构分层强制约束
-`BaseDao` 核心方法为 `protected`，从语法层面强制 Service 层作为中间层。
+`BaseSql` 核心方法为 `protected`，从语法层面强制 Service 层作为中间层。
 
 ### 四、工程提效（全链路代码生成）
 
@@ -293,14 +293,14 @@ private Long id;  // 雪花算法，支持反向解析时间戳
 
 ## 📊 性能数据：≈ Spring JDBC
 
-| 操作类型 | SimpleDAO | Spring JDBC | MyBatis | JPA |
+| 操作类型 | Spring JDBC Ultra | Spring JDBC | MyBatis | JPA |
 |---------|-----------|-------------|---------|-----|
 | 单表插入 1000 条 | 120 ms | 120 ms | 210 ms (+68%) | 350 ms (+180%) |
 | 单表分页查询 | 43 ms | 43 ms | 80 ms (+78%) | 120 ms (+167%) |
 | 5 表联表分页 | 109 ms | 108 ms | 180 ms (+64%) | 250 ms (+127%) |
 | 复杂报表查询 | 196 ms | 195 ms | 350 ms (+75%) | 500 ms (+150%) |
 
-*SimpleDAO 与 Spring JDBC 性能几乎一致，差异在测量误差范围内。*
+*Spring JDBC Ultra 与 Spring JDBC 性能几乎一致，差异在测量误差范围内。*
 
 ---
 
@@ -334,27 +334,27 @@ public class DataAuthAspect {
 }
 ```
 
-**结论：SimpleDAO 不是“需要适配 Spring”，而是“本来就是 Spring 的一部分”。**
+**结论：Spring JDBC Ultra 不是“需要适配 Spring”，而是“本来就是 Spring 的一部分”。**
 
 ---
 
 ## 🤝 与 MyBatis 无缝共存：零成本迁移
 
-这是 SimpleDAO 独有的核心优势：
+这是 Spring JDBC Ultra 独有的核心优势：
 
-- 所有基于 MyBatis 开发的存量项目，**无需修改一行老代码**，仅需引入 SimpleDAO 依赖包，即可直接启用。
-- MyBatis 底层基于 Spring JDBC 桥接，SimpleDAO 完全基于 Spring JDBC 原生构建，二者共用同一套数据源与 Spring 底层能力。
+- 所有基于 MyBatis 开发的存量项目，**无需修改一行老代码**，仅需引入 Spring JDBC Ultra 依赖包，即可直接启用。
+- MyBatis 底层基于 Spring JDBC 桥接，Spring JDBC Ultra 完全基于 Spring JDBC 原生构建，二者共用同一套数据源与 Spring 底层能力。
 - **新老业务完全解耦、互不干扰**：
   - 存量业务继续用 MyBatis
-  - 新增业务用 SimpleDAO
+  - 新增业务用 Spring JDBC Ultra
   - 随着业务迭代，逐步平滑替换
-- 新项目直接基于 SimpleDAO 构建，彻底告别 MyBatis 的补坑生态。
+- 新项目直接基于 Spring JDBC Ultra 构建，彻底告别 MyBatis 的补坑生态。
 
 ---
 
 ## 🏆 核心价值总结
 
-| 维度 | 传统 ORM | SimpleDAO |
+| 维度 | 传统 ORM | Spring JDBC Ultra |
 |------|----------|-----------|
 | **代码量** | 基准 | 减少 **60-80%** |
 | **开发时间** | 基准 | 缩短 **50%** |
@@ -372,17 +372,17 @@ public class DataAuthAspect {
 **A: 故意写的。核心只是字符串拼接，降级到 JDK 8 分分钟——让 AI 帮你改，几分钟的事。**  
 （源码里那几处新语法，换个写法就行。你不会连 AI 都懒得用吧？）
 
-**Q: 从 MyBatis 迁移到 SimpleDAO 成本高吗？**  
-**A: 零迁移成本。SimpleDAO 可与 MyBatis 无缝共生，你不需要改动任何老代码。**  
-- 引入 SimpleDAO 依赖后，原有 MyBatis 的 Mapper、XML、插件照常运行。  
-- 新业务直接用 SimpleDAO 开发，老代码碰都不碰。  
+**Q: 从 MyBatis 迁移到 Spring JDBC Ultra 成本高吗？**  
+**A: 零迁移成本。Spring JDBC Ultra 可与 MyBatis 无缝共生，你不需要改动任何老代码。**  
+- 引入 Spring JDBC Ultra 依赖后，原有 MyBatis 的 Mapper、XML、插件照常运行。  
+- 新业务直接用 Spring JDBC Ultra 开发，老代码碰都不碰。  
 - 没有“迁移”这个概念，只有“增量使用”。有精力就换，没精力永远共存。
 
-**Q: SimpleDAO 和 MyBatis Plus 有什么区别？**  
-A: MP 是“半 ORM”——单表用对象操作，多表退回 XML。SimpleDAO 是“SQL-First”——单表/多表都用 SQL 思维，API 完全统一。
+**Q: Spring JDBC Ultra 和 MyBatis Plus 有什么区别？**  
+A: MP 是“半 ORM”——单表用对象操作，多表退回 XML。Spring JDBC Ultra 是“SQL-First”——单表/多表都用 SQL 思维，API 完全统一。
 
 **Q: 需要学习新语法吗？**  
-A: 不需要。你会 SQL 和 Java，就会用 SimpleDAO。没有 XML、OGNL、JPQL 等额外语法。
+A: 不需要。你会 SQL 和 Java，就会用 Spring JDBC Ultra。没有 XML、OGNL、JPQL 等额外语法。
 
 **Q: 适合微服务架构吗？**  
 A: 特别适合。轻量级（核心仅 3 个类）、无外部依赖、与 Spring Cloud 生态完美融合。
@@ -397,14 +397,14 @@ A: 已复刻到 Python、PHP、Go、C++、Node.js、Rust、C# 等 8 种主流后
 
 ## 📚 深度阅读
 
-- [📄 SimpleDAO 快速开始（跑通完整案例）](https://gitee.com/gao_zhenzhong/simple-dao-demo/blob/master/readme.md)
+- [📄 Spring JDBC Ultra 快速开始](https://gitee.com/gao_zhenzhong/simple-dao-demo)
 
 
 ---
 
 ## 🤝 加入我们
 
-SimpleDAO 正在改变开发者与数据库交互的方式。如果你：
+Spring JDBC Ultra 正在改变开发者与数据库交互的方式。如果你：
 - ✅ 厌倦了复杂框架的折磨
 - ✅ 相信简单就是美
 - ✅ 重视开发效率和生活质量
@@ -422,11 +422,11 @@ Apache License 2.0
 
 ## 🎯 最后的话
 
-SimpleDAO 不是为了成为又一个流行的框架，而是为了证明一件事：
+Spring JDBC Ultra 不是为了成为又一个流行的框架，而是为了证明一件事：
 
 > **技术可以更简单，开发可以更愉快，程序员可以早下班。**
 
-如果你也受够了复杂框架的折磨，欢迎尝试 SimpleDAO。
+如果你也受够了复杂框架的折磨，欢迎尝试 Spring JDBC Ultra。
 
 我们为那些：
 - 想要高效完成工作的人
@@ -437,9 +437,9 @@ SimpleDAO 不是为了成为又一个流行的框架，而是为了证明一件�
 
 ---
 
-**SimpleDAO: SQL-First，白盒透明，能力无上限。**  
+**Spring JDBC Ultra: SQL-First，白盒透明，能力无上限。**  
 **把时间留给生活，而不是框架。**
 
 ---
 
-*SimpleDAO 已在生产环境稳定运行 3 年+，支撑日均百万级请求，服务十余家企业客户。*
+*Spring JDBC Ultra 已在生产环境稳定运行 3 年+，支撑日均百万级请求，服务十余家企业客户。*

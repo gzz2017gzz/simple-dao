@@ -1,22 +1,23 @@
-# SimpleDAO API 速查表
+# Spring JDBC Ultra API 速查表
 
 ## BaseCondition
 
 | 分类 | 方法 | 用途 | 案例 |
 |------|------|------|------|
-| 主表/关联表通用 | `add(String sql)` | 固定SQL片段 | 案例03 条件类 |
-| 主表/关联表通用 | `add(String sql, boolean condition)` | 条件控制，动态加入 | 案例03 条件类 |
-| 主表/关联表通用 | `add(String sql, Object value)` | 单参数条件 | 案例01 条件类 |
-| 主表/关联表通用 | `add(String sql, Object[] values)` | IN条件，数组自动展开 | 案例02 条件类 |
-| 主表/关联表通用 | `add(String sql, String value, int site)` | 模糊查询，site=1左/2右/3前后 | 案例01 条件类 |
-| 主表语法糖 | `and(String field, Object value)` | 主表等值条件，自动带 AND t. ? | 案例01 条件类 |
-| 主表语法糖 | `and(String field, String value, int site)` | 主表模糊查询 | 案例01 条件类 |
-| 主表语法糖 | `in(String field, Object[] ids)` | 主表IN条件 | 案例01 条件类|
-| 主表语法糖 | `notIn(String field, Object[] ids)` | 主表NOT IN条件 | 案例01 条件类  |
-| 条件收口 | `where()` | 输出完整WHERE条件 | 案例05 DAO类 |
-| 条件收口 | `and()` | 输出保留AND的片段 | 案例06 DAO类 |
-| 条件收口 | `array()` | 获取参数列表数组 | 案例02 DAO类 |
-| 条件收口 | `mergeParams(BaseCondition...)` | 静态方法，合并多条件参数 | 案例06 DAO类 |
+| **主表/关联表通用（静态条件）** | `add(String sql)` | 固定 SQL 片段，在 `addCondition()` 中声明 | 案例03 |
+| | `add(String sql, boolean condition)` | 条件控制（逻辑开关），在 `addCondition()` 中声明 | 案例03 |
+| | `add(String sql, Object value)` | 单参数条件，值非空则拼接 | 案例01 |
+| | `adds(String sql, Object ... value)` | 多参条件 用于BETWEEN 或固定个数的OR | |
+| | `add(String sql, Object[] values)` | IN 条件，数组自动展开 | 案例02 |
+| | `add(String sql, String value, int site)` | 模糊查询（site=1左/2右/3前后） | 案例01 |
+| **主表语法糖** | `and(String field, Object value)` | 主表等值条件，自动带 `AND t. ?` | 案例01 |
+| | `and(String field, String value, int site)` | 主表模糊查询 | 案例01 |
+| | `in(String field, Object[] ids)` | 主表 IN 条件 | 案例01 |
+| | `notIn(String field, Object[] ids)` | 主表 NOT IN 条件 | 案例01 |
+| **条件收口** | `where()` | 输出完整 `WHERE` 条件（含 `WHERE` 关键字） | 案例05 |
+| | `and()` | 输出保留 `AND` 的片段（无 `WHERE` 关键字） | 案例06 |
+| | `array()` | 获取参数列表数组（供手动拼接 SQL 时使用） | 案例02 |
+| | `mergeParams(BaseCondition...)` | 静态方法，合并多个条件类的参数数组 | 案例06 |
 
 ---
 
@@ -41,7 +42,7 @@
 | 更新 | `updateNull(T)` | 按主键更新，null参与 | ✅ 有 (`updateNull(boolean, T)`) | --直接用 |
 | 更新 | `update(T, cond)` | 按条件更新，null不参与 | ✅ 有 (`update(boolean, T, C)`) | --直接用 |
 | 更新 | `updateNull(T, cond)` | 按条件更新，null参与 | ✅ 有 (`updateNull(boolean, T, C)`) | --直接用 |
-| 删除 | `delete(id...)` | 按主键删除，自动逻辑删除 | ✅ 有 (`delete(boolean, Object...)`) | 案例01 DAO类 |
+| 删除 | `delete(ids ...)` | 按主键删除，自动逻辑删除 | ✅ 有 (`delete(boolean, Object...)`) | 案例01 DAO类 |
 | 删除 | `delete(cond)` | 按条件删除 | ✅ 有 (`delete(boolean, C)`) | --直接用 |
 | 单条查询 | `findById(id)` | 按主键查单条 | ✅ 有 (`findById(boolean, id)`) | 案例01 DAO类 |
 | 单条查询 | `findById(id, lock)` | 按主键查单条 + 行锁 | ✅ 有 (`findById(boolean, id, lock)`) | --直接用 |
@@ -69,10 +70,14 @@
 | 查询形态 | `row(sql, cond, clazz)` | 单行多列 (4重重载)| ✅ 有 | Cond / 数组 | 不常用 |
 | 查询形态 | `columns(sql, cond, clazz)` | 多行单列 (4重重载)| ✅ 有 | Cond / 数组 | 不常用 |
 | 查询形态 | `field(sql, cond, clazz)` | 单行单列 (4重重载)| ✅ 有 | Cond / 数组 | 常用  |
+| 查询形态 | `list(sql, clazz, cond...)` | 用于带条件插槽 ## | ✅ 有 | Cond × N / 无 | 案例06 报表神器 |
+| 查询形态 | `columns0(sql, clazz, cond...)` | 用于带条件插槽 ## | ✅ 有 | Cond × N / 无 | 复杂条件取单列 |
+| 查询形态 | `count0(sql, cond...)` | 用于带条件插槽 ## | ✅ 有 | Cond × N / 无 | 手工分页 |
 | 分页 | `page(sql, cond, clazz)` | 自动分页，COUNT替换法 | ✅ 有 | 仅 Cond | 案例02 最常用任意分页列表 |
 | 分页 | `page0(sql, cond, clazz)` | 兜底分页，子查询法 | ✅ 有 | 仅 Cond | 极端场景 含union 关键字时用 |
 | 写操作 | `update(sql, params...)` | 执行UPDATE/DELETE，强制WHERE检查 | ✅ 有 | 仅数组 | 常用 |
 | 批量 | `batchOperate(list, sql)` | 批量操作 | ✅ 有 | 仅列表+命名参数 | 不常用 |
+
 
 ---
 

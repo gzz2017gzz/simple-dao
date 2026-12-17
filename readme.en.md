@@ -1,12 +1,12 @@
 
-# SimpleDAO - A Revolution in Enterprise Data Access
+# Spring JDBC Ultra - A Revolution in Enterprise Data Access
 
 > **SQL-First · White-box Transparency · Non-ORM Framework**  
 > **Capability limit = SQL expressiveness limit = Spring ecosystem limit**
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Java](https://img.shields.io/badge/java-21%2B-orange)](https://www.oracle.com/java/)
-[![Production Ready](https://img.shields.io/badge/production-ready-green)](https://github.com/simpledao/simpledao)
+[![Production Ready](https://img.shields.io/badge/production-ready-green)](https://gitee.com/gao_zhenzhong/simple-dao-demo)
 [![Performance](https://img.shields.io/badge/performance-%3D%20Spring%20JDBC-brightgreen)]()
 [![Multi Language](https://img.shields.io/badge/languages-8%2B-blue)]()
 
@@ -14,9 +14,9 @@
 
 ## 🚀 Quick Start
 
-> 👉 Try it now: [SimpleDAO Complete Examples](https://github.com/gzz2017gzz/simple-dao-demo)
+> 👉 Try it now: [Spring JDBC Ultra Complete Examples](https://gitee.com/gao_zhenzhong/simple-dao-demo/blob/master/readme-en.md)
 
-> 👉 API Cheatsheet: [SimpleDAO API](api-en.md)
+> 👉 API Cheatsheet: [Spring JDBC Ultra API](api-en.md)
 
 ---
 
@@ -40,7 +40,7 @@
 
 **The database only understands SQL.** For 50 years, SQL has been the only universal query language for relational databases. Any framework that attempts to "encapsulate", "replace", or "generate" SQL ultimately becomes an additional burden on developers.
 
-SimpleDAO does not invent new SQL dialects, does not encapsulate SQL keywords, does not distort SQL semantics, and does not invent new error systems. The SQL you write by hand is the exact SQL executed in the database – the framework does not rewrite, intercept, or black-box process it.
+Spring JDBC Ultra does not invent new SQL dialects, does not encapsulate SQL keywords, does not distort SQL semantics, and does not invent new error systems. The SQL you write by hand is the exact SQL executed in the database – the framework does not rewrite, intercept, or black-box process it.
 
 ```java
 // Single-table operations: extend BaseDao, zero code
@@ -70,15 +70,15 @@ public Page<UserVO> pageJoin(UserCond cond) {
 
 ### 1. SQL Capability Unlimited
 
-SimpleDAO has **no upper limit** on complex scenarios – its ceiling is the **expressiveness of SQL** itself.
+Spring JDBC Ultra has **no upper limit** on complex scenarios – its ceiling is the **expressiveness of SQL** itself.
 
-- Single-table CRUD, multi-table joins, nested subqueries, aggregate reports, window functions, recursive CTEs, stored procedure calls… **if the database SQL can write it, SimpleDAO can execute it directly**.
+- Single-table CRUD, multi-table joins, nested subqueries, aggregate reports, window functions, recursive CTEs, stored procedure calls… **if the database SQL can write it, Spring JDBC Ultra can execute it directly**.
 - No pre‑set “which SQL features the framework supports” – because the framework never parses SQL. Whatever you write, the database executes.
 - No “framework blind spots”, no “fallback design” for certain scenarios.
 
 ### 2. Spring Ecosystem Extension Unlimited
 
-SimpleDAO is not a third‑party wrapper around Spring JDBC; it is a **native extension and enhancement of Spring JDBC** itself.
+Spring JDBC Ultra is not a third‑party wrapper around Spring JDBC; it is a **native extension and enhancement of Spring JDBC** itself.
 
 - **Transactions**: Use `@Transactional` directly, 100% compatible with Spring transaction management.
 - **Multiple Data Sources**: Use Spring’s multi‑data source configuration directly, no adapter needed.
@@ -87,16 +87,16 @@ SimpleDAO is not a third‑party wrapper around Spring JDBC; it is a **native ex
 - **AOP**: Data permissions, multi‑tenancy, logging – extend non‑invasively with Spring AOP.
 - **Monitoring**: Spring Boot Actuator monitors data source health and SQL execution.
 
-**Conclusion: SimpleDAO’s capability ceiling = Spring ecosystem’s ceiling – no artificial limits.**
+**Conclusion: Spring JDBC Ultra’s capability ceiling = Spring ecosystem’s ceiling – no artificial limits.**
 
 ### 3. Performance Aligned with Spring JDBC
 
 - **Reflection at startup, zero reflection at runtime**: All metadata is parsed once at startup and cached (dual-reference cache). No reflection overhead at runtime.
-- **Metadata read only for single‑table operations, never for joins**: For joins, SimpleDAO uses the SQL you provide directly; it does not parse any entities or annotations.
+- **Metadata read only for single‑table operations, never for joins**: For joins, Spring JDBC Ultra uses the SQL you provide directly; it does not parse any entities or annotations.
 - **Condition‑building overhead negligible**: The cost of string concatenation + `List.add` is negligible compared to database network and disk I/O. Moreover, condition‑building is a business necessity – any framework has to do it.
 - **Ultimate execution layer is `JdbcTemplate`**: No interceptors, no dynamic proxies, no cache pollution.
 
-**SimpleDAO performance ≈ Spring JDBC performance. Any doubt is technically unjustified.**
+**Spring JDBC Ultra performance ≈ Spring JDBC performance. Any doubt is technically unjustified.**
 
 ---
 
@@ -104,7 +104,7 @@ SimpleDAO is not a third‑party wrapper around Spring JDBC; it is a **native ex
 
 ### 📌Simple Scenarios (CRUD, pagination, conditions)
 
-| Dimension | JPA/Hibernate | MyBatis Ecosystem | SimpleDAO |
+| Dimension | JPA/Hibernate | MyBatis Ecosystem | Spring JDBC Ultra |
 |-----------|:-------------:|:-----------------:|:---------:|
 | Single-table CRUD | Requires Entity + Repository | Requires SQL or MP | **Extend empty class, zero code** |
 | Configuration volume | Medium (annotations + interfaces) | High (XML + interfaces + entities) | **Zero (only two annotations)** |
@@ -118,7 +118,7 @@ SimpleDAO is not a third‑party wrapper around Spring JDBC; it is a **native ex
 
 ### 📌Complex Scenarios (joins, reports, SQL capabilities)
 
-| Dimension | JPA/Hibernate | MyBatis Ecosystem | SimpleDAO |
+| Dimension | JPA/Hibernate | MyBatis Ecosystem | Spring JDBC Ultra |
 |-----------|:-------------:|:-----------------:|:---------:|
 | Lines of code | Medium | High | **1/4 ~ 1/3** |
 | SQL capability | ~1/3 of SQL | Full, but verbose tags | **Full, unlimited** |
@@ -135,7 +135,7 @@ SimpleDAO is not a third‑party wrapper around Spring JDBC; it is a **native ex
 
 ### 📌Comprehensive Capabilities (execution, extension, risk, ecosystem)
 
-| Dimension | JPA/Hibernate | MyBatis Ecosystem | SimpleDAO |
+| Dimension | JPA/Hibernate | MyBatis Ecosystem | Spring JDBC Ultra |
 |-----------|:-------------:|:-----------------:|:---------:|
 | Learning curve | Extremely high | High | **Very low (know SQL, you're good)** |
 | Performance | ~95% | 95-97% | **99%, ceiling** |
@@ -149,11 +149,11 @@ SimpleDAO is not a third‑party wrapper around Spring JDBC; it is a **native ex
 
 ---
 
-**📌SimpleDAO vs JPA: Removes SQL capability ceiling**
+**📌Spring JDBC Ultra vs JPA: Removes SQL capability ceiling**
 
-**📌SimpleDAO vs MyBatis: Removes XML shackles**
+**📌Spring JDBC Ultra vs MyBatis: Removes XML shackles**
 
-**📌SimpleDAO vs Spring JDBC: Automates manual condition‑building drudgery**
+**📌Spring JDBC Ultra vs Spring JDBC: Automates manual condition‑building drudgery**
 
 **📌Fills all the gaps of the three major players**
 
@@ -278,7 +278,7 @@ private Long id;  // Snowflake algorithm, supports reverse timestamp parsing
 ```
 
 #### 15. Enforced Layered Architecture
-Core methods in `BaseDao` are `protected`, syntactically forcing the Service layer as an intermediary.
+Core methods in `BaseSql` are `protected`, syntactically forcing the Service layer as an intermediary.
 
 ### IV. Engineering Efficiency (Full‑Stack Code Generation)
 
@@ -292,14 +292,14 @@ Generated code is standard Java, not black‑box magic. You can modify Freemarke
 
 ## 📊 Performance Data: ≈ Spring JDBC
 
-| Operation Type | SimpleDAO | Spring JDBC | MyBatis | JPA |
+| Operation Type | Spring JDBC Ultra | Spring JDBC | MyBatis | JPA |
 |----------------|-----------|-------------|---------|-----|
 | Insert 1000 rows | 120 ms | 120 ms | 210 ms (+68%) | 350 ms (+180%) |
 | Single‑table pagination | 43 ms | 43 ms | 80 ms (+78%) | 120 ms (+167%) |
 | 5‑table join pagination | 109 ms | 108 ms | 180 ms (+64%) | 250 ms (+127%) |
 | Complex report query | 196 ms | 195 ms | 350 ms (+75%) | 500 ms (+150%) |
 
-*SimpleDAO performance is nearly identical to Spring JDBC; differences are within measurement error.*
+*Spring JDBC Ultra performance is nearly identical to Spring JDBC; differences are within measurement error.*
 
 ---
 
@@ -333,27 +333,27 @@ public class DataAuthAspect {
 }
 ```
 
-**Conclusion: SimpleDAO is not “adapting to Spring” – it is part of Spring.**
+**Conclusion: Spring JDBC Ultra is not “adapting to Spring” – it is part of Spring.**
 
 ---
 
 ## 🤝 Zero-Cost Migration: Coexist with MyBatis
 
-This is a unique core advantage of SimpleDAO:
+This is a unique core advantage of Spring JDBC Ultra:
 
-- For any existing project using MyBatis, **you don’t need to change a single line of old code**. Just add the SimpleDAO dependency and start using it immediately.
-- MyBatis is bridged on top of Spring JDBC; SimpleDAO is built directly on Spring JDBC. They share the same data source and underlying Spring capabilities.
+- For any existing project using MyBatis, **you don’t need to change a single line of old code**. Just add the Spring JDBC Ultra dependency and start using it immediately.
+- MyBatis is bridged on top of Spring JDBC; Spring JDBC Ultra is built directly on Spring JDBC. They share the same data source and underlying Spring capabilities.
 - **Old and new business logic are fully decoupled and non‑interfering**:
   - Existing business continues to use MyBatis
-  - New business uses SimpleDAO
+  - New business uses Spring JDBC Ultra
   - Gradually replace as you evolve the codebase
-- New projects can be built directly on SimpleDAO, completely moving away from MyBatis’ patch ecosystem.
+- New projects can be built directly on Spring JDBC Ultra, completely moving away from MyBatis’ patch ecosystem.
 
 ---
 
 ## 🏆 Core Value Summary
 
-| Dimension | Traditional ORM | SimpleDAO |
+| Dimension | Traditional ORM | Spring JDBC Ultra |
 |-----------|----------------|-----------|
 | **Code volume** | Baseline | Reduce **60-80%** |
 | **Development time** | Baseline | Shorten **50%** |
@@ -372,17 +372,17 @@ This is a unique core advantage of SimpleDAO:
 **A: We chose Java 21 deliberately. The core is just string concatenation – downgrading to Java 8 takes only minutes. Let AI do it for you.**  
 (Just change a few newer syntax constructs – you can even ask an AI to do the conversion.)  
 
-**Q: Is migration from MyBatis to SimpleDAO expensive?**  
-**A: Zero migration cost. SimpleDAO coexists seamlessly with MyBatis – you don't need to change any old code.**  
-- After adding SimpleDAO dependency, your existing MyBatis mappers, XML, and plugins continue to run unchanged.  
-- New business can be written directly with SimpleDAO, leaving old code untouched.  
+**Q: Is migration from MyBatis to Spring JDBC Ultra expensive?**  
+**A: Zero migration cost. Spring JDBC Ultra coexists seamlessly with MyBatis – you don't need to change any old code.**  
+- After adding Spring JDBC Ultra dependency, your existing MyBatis mappers, XML, and plugins continue to run unchanged.  
+- New business can be written directly with Spring JDBC Ultra, leaving old code untouched.  
 - There is no “migration” – only “incremental usage”. You can replace at your own pace, or keep them together forever.
 
-**Q: What is the difference between SimpleDAO and MyBatis Plus?**  
-A: MyBatis Plus is a “semi‑ORM” – simple tables use object‑style operations, but complex queries fall back to XML. SimpleDAO is “SQL‑First” – both simple and complex use the SQL mindset, with a completely unified API.
+**Q: What is the difference between Spring JDBC Ultra and MyBatis Plus?**  
+A: MyBatis Plus is a “semi‑ORM” – simple tables use object‑style operations, but complex queries fall back to XML. Spring JDBC Ultra is “SQL‑First” – both simple and complex use the SQL mindset, with a completely unified API.
 
 **Q: Do I need to learn new syntax?**  
-A: No. If you know SQL and Java, you already know SimpleDAO. No XML, OGNL, JPQL, or any other extra syntax.
+A: No. If you know SQL and Java, you already know Spring JDBC Ultra. No XML, OGNL, JPQL, or any other extra syntax.
 
 **Q: Is it suitable for microservices?**  
 A: Yes, exceptionally suitable. It is lightweight (only 3 core classes), has no external dependencies, and integrates perfectly with Spring Cloud.
@@ -397,13 +397,13 @@ A: Implementations exist for 8 major backend languages: Python, PHP, Go, C++, No
 
 ## 📚 Further Reading
 
-- [📄 SimpleDAO Quick Start (run complete examples)](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme-en.md)
+- [📄 Spring JDBC Ultra Quick Start (run complete examples)](https://gitee.com/gao_zhenzhong/simple-dao-demo/blob/master/readme-en.md)
 
 ---
 
 ## 🤝 Join Us
 
-SimpleDAO is changing the way developers interact with databases. If you:
+Spring JDBC Ultra is changing the way developers interact with databases. If you:
 - ✅ Are tired of complex frameworks
 - ✅ Believe simplicity is powerful
 - ✅ Value development efficiency and quality of life
@@ -421,11 +421,11 @@ Apache License 2.0
 
 ## 🎯 Final Words
 
-SimpleDAO is not meant to be just another popular framework. It exists to prove one thing:
+Spring JDBC Ultra is not meant to be just another popular framework. It exists to prove one thing:
 
 > **Technology can be simpler, development can be more enjoyable, and programmers can go home early.**
 
-If you are also fed up with the torture of complex frameworks, give SimpleDAO a try.
+If you are also fed up with the torture of complex frameworks, give Spring JDBC Ultra a try.
 
 We exist for those who:
 - want to get work done efficiently,
@@ -434,9 +434,9 @@ We exist for those who:
 
 ---
 
-**SimpleDAO: SQL-First, White‑box Transparency, Capability Unlimited.**  
+**Spring JDBC Ultra: SQL-First, White‑box Transparency, Capability Unlimited.**  
 **Leave time for life, not for the framework.**
 
 ---
 
-*SimpleDAO has been running stably in production for over 3 years, handling millions of requests daily, serving more than a dozen enterprise clients.*
+*Spring JDBC Ultra has been running stably in production for over 3 years, handling millions of requests daily, serving more than a dozen enterprise clients.*

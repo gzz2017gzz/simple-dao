@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 /**
  * SQL安全检查工具类（零误伤版） 先剥离所有字符串字面量，再检查纯SQL语法部分 完全兼容所有合法SQL，包括包含关键字的字符串查询
- */
+ **/
 public final class SqlSecurityChecker {
 	private SqlSecurityChecker() {}
 
@@ -60,5 +60,6 @@ public final class SqlSecurityChecker {
 
 	public static void main(String[] args) {
 		check("AND a.name like 'UPDATE%' AND b.code = 'DELETE'");
+		check("delete AND a.name like 'UPDATE%' AND b.code = 'DELETE'");
 	}
 }

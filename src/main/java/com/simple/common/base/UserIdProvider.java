@@ -4,8 +4,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+/**
+ * @author 高振中
+ * @summary 用户主键获取接口
+ * @date 2026-10-30 08:32:52
+ **/
 public interface UserIdProvider {
-
 	Logger log = LoggerFactory.getLogger(UserIdProvider.class);
 	AtomicBoolean warned = new AtomicBoolean(false);
 

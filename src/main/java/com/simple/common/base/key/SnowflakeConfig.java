@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * @author 高振中
  * @summary 【雪花主键生成器】
- * @date 2026-05-13 21:45:31
+ * @date 2026-10-30 08:32:52
  **/
 @Configuration
 public class SnowflakeConfig {

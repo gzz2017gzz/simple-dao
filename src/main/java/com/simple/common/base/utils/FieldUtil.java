@@ -33,7 +33,7 @@ import lombok.SneakyThrows;
 /**
  * @author 高振中
  * @summary 【INSERT,UPDATE:SQL与参数处理工具】
- * @date 2026-02-15 22:45:31
+ * @date 2026-10-30 08:32:52
  **/
 public final class FieldUtil {
 
@@ -61,15 +61,6 @@ public final class FieldUtil {
 		}
 	}
 
-	public static class Insert<T> {
-		private final StringBuilder sql = new StringBuilder();
-		public T t;
-
-		public String sql() {
-			return sql.toString();
-		}
-	}
-
 	// ==================== 主键判断 ====================
 	public static <T> boolean idIsNull(Map<String, Field> fieldMap, T t, String idName) {
 		Field field = fieldMap.get(StringUtil.toLowerCamel(idName));
@@ -77,8 +68,7 @@ public final class FieldUtil {
 	}
 
 	// ==================== 插入构造 ====================
-	public static <T> Insert<T> snowId(List<Field> fields, T t, Object id, String idName, String fieldName, Long userId) {
-		Insert<T> insert = new Insert<>();
+	public static <T> String snowId(List<Field> fields, T t, Object id, String idName, String fieldName, Long userId) {
 		// 先填充空字段
 		fields.stream().filter(f -> Objects.isNull(getFieldValue(f, t))).forEach(f -> {
 			String name = f.getName();
@@ -95,15 +85,12 @@ public final class FieldUtil {
 
 		// 过滤非空字段，构建SQL
 		List<Field> notNullFields = fields.stream().filter(f -> Objects.nonNull(getFieldValue(f, t))).toList();
-
-		insert.sql.append(LEFT_BRACKET).append(notNullFields.stream().map(f -> StringUtil.toLine(f.getName())).collect(Collectors.joining(COMMA))).append(R_BRACKET).append(VALUES).append(notNullFields.stream().map(f -> COLON + f.getName()).collect(Collectors.joining(COMMA))).append(R_BRACKET);
-		insert.t = t;
-		return insert;
+		StringBuilder sb = new StringBuilder().append(LEFT_BRACKET).append(notNullFields.stream().map(f -> StringUtil.toLine(f.getName())).collect(Collectors.joining(COMMA)))
+				.append(R_BRACKET).append(VALUES).append(notNullFields.stream().map(f -> COLON + f.getName()).collect(Collectors.joining(COMMA))).append(R_BRACKET);
+		return sb.toString();
 	}
 
-	public static <T> Insert<T> autoId(List<Field> fields, T t, String fieldName, Long userId) {
-		Insert<T> insert = new Insert<>();
-
+	public static <T> String autoId(List<Field> fields, T t, String fieldName, Long userId) {
 		// 自动填充审计字段
 		fields.stream().filter(f -> Objects.isNull(getFieldValue(f, t))).forEach(f -> {
 			String name = f.getName();
@@ -115,13 +102,11 @@ public final class FieldUtil {
 				setFieldValue(f, t, BYTE_0);
 			}
 		});
-
 		List<String> columnNames = fields.stream().map(f -> StringUtil.toLine(f.getName())).toList();
 		List<String> paramNames = fields.stream().map(f -> COLON + f.getName()).toList();
-
-		insert.sql.append(LEFT_BRACKET).append(String.join(COMMA, columnNames)).append(R_BRACKET).append(VALUES).append(String.join(COMMA, paramNames)).append(R_BRACKET);
-		insert.t = t;
-		return insert;
+		StringBuilder sb = new StringBuilder().append(LEFT_BRACKET).append(String.join(COMMA, columnNames))
+				.append(R_BRACKET).append(VALUES).append(String.join(COMMA, paramNames)).append(R_BRACKET);
+		return sb.toString();
 	}
 
 	// ==================== 更新构造（条件更新） ====================
@@ -133,9 +118,9 @@ public final class FieldUtil {
 			Object value = getFieldValue(field, t);
 			if (name.equals(UPDATE_TIME)) {
 				return Stream.of(new FieldUpdate(T + StringUtil.toLine(name), LocalDateTime.now()));
-			} else if (name.equals(UPDATE_BY) && userId > LONG_0) {
+			} else if (name.equals(UPDATE_BY)) {
 				return Stream.of(new FieldUpdate(T + StringUtil.toLine(name), userId));
-			} else if (includeNull || (!NO_UPDATE.contains(name) && value != null)) {
+			} else if ((includeNull || value != null) && !NO_UPDATE.contains(name)) {
 				return Stream.of(new FieldUpdate(T + StringUtil.toLine(name), value));
 			} else {
 				return Stream.empty();
@@ -175,7 +160,7 @@ public final class FieldUtil {
 				return Stream.of(new FieldUpdate(T + StringUtil.toLine(name), LocalDateTime.now()));
 			} else if (name.equals(UPDATE_BY)) {
 				return Stream.of(new FieldUpdate(T + StringUtil.toLine(name), userId));
-			} else if (includeNull || (value != null && !NO_UPDATE.contains(name))) {
+			} else if ((includeNull || value != null) && !NO_UPDATE.contains(name)) {
 				return Stream.of(new FieldUpdate(T + StringUtil.toLine(name), value));
 			} else {
 				return Stream.empty();

@@ -1,30 +1,32 @@
 package com.simple.common.base;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.experimental.Accessors;
-
-import org.springframework.util.StringUtils;
-
-import com.simple.common.base.utils.Sql;
-import com.simple.common.base.utils.SqlSecurityChecker;
-
 import static com.simple.common.base.key.Const.BLANK;
 import static com.simple.common.base.key.Const.EMPTY;
 import static com.simple.common.base.key.Const.INT_0;
 import static com.simple.common.base.key.Const.INT_1;
 import static com.simple.common.base.key.Const.INT_10;
-
+import static java.lang.Boolean.TRUE;
+import static org.springframework.util.Assert.isTrue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
+
+import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.simple.common.base.utils.Sql;
+import com.simple.common.base.utils.SqlSecurityChecker;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 
 /**
  * @author 高振中
  * @summary 【拼加条件】基类
- * @date 2026-05-10 21:45:31
+ * @date 2026-10-30 08:32:52
  **/
 @Setter
 @Getter
@@ -35,14 +37,19 @@ public abstract class BaseCondition {
 	private List<Object> param = new ArrayList<>();// 参数值
 	@Schema(hidden = true)
 	private StringBuilder condition = new StringBuilder();// 条件语句
-	@Schema(hidden = true)
-	@Accessors(chain = true)
+	@Schema(hidden = true) @Accessors(chain = true) @JsonIgnore
 	private String orders = EMPTY;// 排序子句
+	@JsonIgnore
 	private String extendCondition = EMPTY;// 扩展条件(权限子句...)
 	@Schema(description = "页大小")
 	private Integer size = INT_10;// 页大小(每页记录个数)
 	@Schema(description = "当前页")
 	private Integer page = INT_1;// 当前页
+
+	public void setOrders(String orders) {
+		SqlSecurityChecker.check(orders);
+		this.orders = orders;
+	}
 
 	/**
 	 * @param sql   SQL片段
@@ -50,7 +57,7 @@ public abstract class BaseCondition {
 	 * @方法说明 拼加运算符(=, >, <, < >, ! =)和参数(用于联表)
 	 */
 	protected final void add(final String sql, final Object value) {
-		if (Objects.nonNull(value) && StringUtils.hasText(sql) && StringUtils.hasText(value.toString())) {
+		if (StringUtils.hasText(sql) && !ObjectUtils.isEmpty(value)) {
 			condition.append(BLANK).append(sql);
 			param.add(value);
 		}
@@ -62,7 +69,7 @@ public abstract class BaseCondition {
 	 * @方法说明 拼加IN/NOT IN子句(主表/关联表)
 	 */
 	protected final void add(final String sql, final Object[] values) {
-		if (StringUtils.hasText(sql) && Objects.nonNull(values)) {
+		if (StringUtils.hasText(sql) && !ObjectUtils.isEmpty(values)) {
 			condition.append(BLANK).append(sql).append(Sql.in(values));
 			param.addAll(Arrays.asList(values));
 		}
@@ -75,13 +82,14 @@ public abstract class BaseCondition {
 	 * @方法说明 拼加LIKE条件:site=1->%张三,site=2->张三%,site=3->%张三%(用于主表,非主表)
 	 */
 	protected final void add(final String sql, final String value, final int site) {
-		if (Objects.nonNull(sql) && StringUtils.hasText(value)) {
+		if (StringUtils.hasText(sql) && StringUtils.hasText(value)) {
+			isTrue(site < 4 && site > 0, String.format("[%s]片断LIKE位置非法: site=[%d]，只允许 1/2/3", sql, site));
 			condition.append(BLANK).append(sql);
-			String escapedValue = value.replace("%", "\\%").replace("_", "\\_");
+			String escaped = value.replace("%", "\\%").replace("_", "\\_");
 			switch (site) {
-			case 1 -> param.add("%" + escapedValue);
-			case 2 -> param.add(escapedValue + "%");
-			case 3 -> param.add("%" + escapedValue + "%");
+			case 1 -> param.add("%" + escaped);
+			case 2 -> param.add(escaped + "%");
+			case 3 -> param.add("%" + escaped + "%");
 			}
 		}
 	}
@@ -105,9 +113,9 @@ public abstract class BaseCondition {
 	 */
 	public final String and() {
 		condition.setLength(INT_0);/* 清除查询条件 */
-		param.clear();
+		param.clear();/* 清除参数列表 */
 		addCondition();
-		condition.append(extendCondition);
+		this.addUnsafe(extendCondition);
 		return condition.toString();
 	}
 
@@ -148,7 +156,8 @@ public abstract class BaseCondition {
 	 * @方法说明 根据参数判断是否拼接条件
 	 */
 	protected final void add(final String sql, Boolean logic) {
-		if (Objects.nonNull(logic) && logic && StringUtils.hasText(sql)) {
+		if (TRUE.equals(logic) && StringUtils.hasText(sql)) {
+			SqlSecurityChecker.check(sql);
 			condition.append(BLANK).append(sql);
 		}
 	}
@@ -158,7 +167,7 @@ public abstract class BaseCondition {
 	 * @方法说明 根据参数判断是否拼接条件
 	 */
 	protected final void add(final String sql) {
-		add(sql, true);
+		add(sql, TRUE);
 	}
 
 	/**
@@ -189,11 +198,33 @@ public abstract class BaseCondition {
 	/**
 	 * @方法说明 动态外部SQL片段，执行安全检测
 	 */
+	protected final void addUnsafe(final String sql) {
+		addUnsafe(sql, TRUE);
+	}
+
 	protected final void addUnsafe(final String sql, boolean logic) {
-		if (logic && Objects.nonNull(sql) && StringUtils.hasText(sql)) {
+		if (TRUE.equals(logic) && StringUtils.hasText(sql)) {
 			SqlSecurityChecker.check(sql);
 			condition.append(BLANK).append(sql);
 		}
 	}
 
+	/**
+	 * @方法说明 用于BETWEEN 或固定个数的OR
+	 */
+	protected final void adds(String sql, Object... values) {
+		if (!ObjectUtils.isEmpty(values) && StringUtils.hasText(sql)) {
+			long marks = sql.chars().filter(c -> c == '?').count();
+			isTrue(marks == values.length, String.format("[%s]中占位符与参数个数不匹配:[%d]个 ?, 传入[%d]个参数", sql, marks, values.length));
+			condition.append(" ").append(sql);
+			param.addAll(Arrays.asList(values));
+		}
+	}
+	
+    /**
+     * @方法说明 MySql分页子句(手工分页专用)
+     */
+    public String limit() {
+        return " LIMIT " + (page - INT_1) * size + "," + size;
+    }
 }
