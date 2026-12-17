@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Java](https://img.shields.io/badge/java-21%2B-orange)](https://www.oracle.com/java/)
-[![Production Ready](https://img.shields.io/badge/production-ready-green)](https://gitee.com/gao_zhenzhong/simple-dao-demo)
+[![Production Ready](https://img.shields.io/badge/production-ready-green)](https://github.com/gzz2017gzz/simple-dao-demo)
 [![Performance](https://img.shields.io/badge/performance-%3D%20Spring%20JDBC-brightgreen)]()
 [![Multi Language](https://img.shields.io/badge/languages-8%2B-blue)]()
 
@@ -16,7 +16,7 @@
 
 > 👉 Try it now: [Spring JDBC Ultra Complete Examples](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme.en.md)
 
-> 👉 API Cheatsheet: [Spring JDBC Ultra API](api.en.md)
+> 👉 API Cheatsheet: [Spring JDBC Ultra API](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/api.en.md)
 
 ---
 
