@@ -16,7 +16,7 @@
 
 > 👉 Try it now: [Spring JDBC Ultra Complete Examples](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/readme.en.md)
 
-> 👉 API Cheatsheet: [Spring JDBC Ultra API](https://github.com/gzz2017gzz/simple-dao-demo/blob/master/api.en.md)
+> 👉 API Cheatsheet: [Spring JDBC Ultra API](https://github.com/gzz2017gzz/simple-dao/blob/master/api.en.md)
 
 ---
 
